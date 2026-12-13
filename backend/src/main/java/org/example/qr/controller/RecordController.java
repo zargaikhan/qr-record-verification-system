@@ -197,6 +197,6 @@ public class RecordController {
                 HttpStatus.NOT_FOUND, "No matching record"
             ));
 
-        return PublicRecordResponse.from(r);
+        return PublicRecordResponse.from(r, baseUrl);
     }
 }

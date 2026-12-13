@@ -1,4 +1,4 @@
-﻿
+
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
@@ -100,7 +100,7 @@ function VerifyPage() {
   }, [token]);
 
   const fields = record ? [
-    ['Applicant Name', `${record.name} ${record.surname}`],
+    ['Name', `${record.name} ${record.surname}`],
     ['Passport No', record.documentNumber],
     ['Passport Country', record.passportCountry],
     ['Visa Category', record.visaCategory],
@@ -113,74 +113,55 @@ function VerifyPage() {
   ] : [];
 
   return (
-    <Layout>
-      <main className="narrow">
-        <div className="hero">
-          <div className="icon-circle"><QrCode size={30} /></div>
-          <h1>Visa record verification</h1>
-          <p>Independent demonstration record verification</p>
-        </div>
+    <main className="verify-page">
+      <section className="verify-card">
+        <div className="verify-accent"></div>
 
-        <section className="panel">
-          {loading ? (
-            <p className="muted">Checking record…</p>
-          ) : error ? (
-            <div className="error">
-              <b>Record not found</b>
-              <p>{error}</p>
+        {loading ? (
+          <p className="verify-message">Checking record...</p>
+        ) : error ? (
+          <div className="error">
+            <b>Record not found</b>
+            <p>{error}</p>
+          </div>
+        ) : record && (
+          <>
+            <div className="verify-reference">
+              <span>Visa Reference Number</span>
+              <strong>{token}</strong>
             </div>
-          ) : record && (
-            <div className="verification-card-content">
-              <div className="result-head">
-                <div>
-                  <BadgeCheck
-                    color={record.status === 'VALID' ? '#16834a' : '#c33'}
-                    size={28}
-                  />
-                  <h2>{record.status === 'VALID' ? 'Record found' : 'Record revoked'}</h2>
+
+            {record.photoUrl && (
+              <div className="verification-photo">
+                <img
+                  src={record.photoUrl}
+                  alt={`${record.name} ${record.surname}`}
+                />
+              </div>
+            )}
+
+            <div className="verify-details">
+              {fields.map(([label, value]) => (
+                <div className="verify-field" key={label}>
+                  <span>{label}</span>
+                  <strong>{value || '—'}</strong>
                 </div>
-                <span className={record.status === 'VALID' ? 'pill good' : 'pill bad'}>
-                  {record.status}
-                </span>
-              </div>
-
-              {record.photoUrl && (
-                <div className="verification-photo">
-                  <img
-                    src={record.photoUrl}
-                    alt={`${record.name} ${record.surname}`}
-                  />
-                  <span>Applicant photograph</span>
-                </div>
-              )}
-
-              <div className="record-reference">
-                <span>VISA REFERENCE NUMBER</span>
-                <strong>{token}</strong>
-              </div>
-
-              <div className="details">
-                {fields.map(([label, value]) => (
-                  <div key={label}>
-                    <span>{label}</span>
-                    <b>{value || '—'}</b>
-                  </div>
-                ))}
-              </div>
-
-              <p className="muted tiny">
-                Independent demonstration software. This verification does not
-                replace official document inspection.
-              </p>
+              ))}
             </div>
-          )}
-        </section>
 
-        <p className="center muted tiny">
-          <Link to="/admin">Back to Login</Link>
-        </p>
-      </main>
-    </Layout>
+            <div className="verify-actions">
+              <Link to="/admin" className="verify-back-button">
+                Back to Login
+              </Link>
+            </div>
+
+            <p className="verify-disclaimer">
+              DEMO — NOT OFFICIAL. Independent demonstration software.
+            </p>
+          </>
+        )}
+      </section>
+    </main>
   );
 }
 

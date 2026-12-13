@@ -93,3 +93,145 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
 .top nav{gap:9px}
 .hero h1{font-size:23px}
 }
+
+/* Public verification result page */
+.verify-page {
+  width: 100%;
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.verify-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e1e7ed;
+  border-radius: 4px;
+  padding: 30px 42px;
+  box-shadow: 0 3px 16px rgba(20, 51, 75, 0.08);
+  overflow: hidden;
+}
+
+.verify-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 100%;
+  background: #1769aa;
+}
+
+.verify-reference {
+  text-align: center;
+  margin: 5px 0 22px;
+}
+
+.verify-reference span {
+  display: block;
+  color: #1769aa;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 7px;
+}
+
+.verify-reference strong {
+  display: block;
+  color: #24394d;
+  font-size: 19px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.verify-card .verification-photo {
+  margin: 0 auto 25px;
+}
+
+.verify-card .verification-photo img {
+  width: 155px;
+  height: 185px;
+  object-fit: cover;
+  border: 1px solid #d5dde5;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.verify-details {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.verify-field {
+  padding: 11px 8px;
+  border-bottom: 1px solid #e9edf1;
+}
+
+.verify-field span {
+  display: block;
+  color: #68798a;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.verify-field strong {
+  display: block;
+  color: #263b50;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.verify-actions {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.verify-back-button {
+  display: inline-block;
+  background: #1769aa;
+  color: white;
+  padding: 11px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.verify-back-button:hover {
+  background: #125487;
+}
+
+.verify-disclaimer {
+  text-align: center;
+  color: #a52b2b;
+  font-size: 10px;
+  font-weight: 700;
+  margin: 22px 0 0;
+  letter-spacing: 0.3px;
+}
+
+.verify-message {
+  text-align: center;
+  color: #66788a;
+  padding: 35px 10px;
+}
+
+@media (max-width: 520px) {
+  .verify-page {
+    margin: 18px auto;
+    padding: 0 12px;
+  }
+
+  .verify-card {
+    padding: 25px 20px;
+  }
+
+  .verify-reference span {
+    font-size: 13px;
+  }
+
+  .verify-field strong {
+    font-size: 14px;
+  }
+}

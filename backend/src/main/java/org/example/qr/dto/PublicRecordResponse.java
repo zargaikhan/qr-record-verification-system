@@ -1,4 +1,3 @@
-
 package org.example.qr.dto;
 
 import org.example.qr.model.IdentityRecord;
@@ -21,7 +20,7 @@ public record PublicRecordResponse(
     String photoUrl,
     RecordStatus status
 ) {
-    public static PublicRecordResponse from(IdentityRecord r) {
+    public static PublicRecordResponse from(IdentityRecord r, String baseUrl) {
         String passport = r.getDocumentNumber();
 
         String maskedPassport = passport == null || passport.length() <= 2
@@ -44,7 +43,7 @@ public record PublicRecordResponse(
             r.getVisaEndDate(),
             r.getVisaDuration(),
             r.getPhotoData() == null ? null :
-                "/api/public/photo/" + r.getVerificationToken(),
+                baseUrl + "/api/public/photo/" + r.getVerificationToken(),
             r.getStatus()
         );
     }
