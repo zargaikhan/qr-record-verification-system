@@ -121,35 +121,42 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   background: #1769aa;
 }
 
+/* Reference label and number stay together on one line */
 .verify-reference {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  flex-wrap: wrap;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: baseline !important;
+  flex-wrap: nowrap !important;
   gap: 8px;
+  white-space: nowrap !important;
   text-align: center;
   margin: 5px 0 22px;
-  color: #1769aa;
+  color: #1769aa !important;
   font-weight: 700 !important;
 }
 
 .verify-reference span {
-  display: inline;
-  color: #1769aa;
+  display: inline !important;
+  flex: 0 0 auto !important;
+  color: #1769aa !important;
   font-size: 15px;
   font-weight: 700 !important;
   text-transform: none;
   letter-spacing: 0;
   margin: 0;
+  white-space: nowrap !important;
 }
 
 .verify-reference strong {
-  display: inline;
-  color: #1769aa;
+  display: inline !important;
+  flex: 0 0 auto !important;
+  color: #1769aa !important;
   font-size: 19px;
   font-weight: 700 !important;
   margin: 0;
-  overflow-wrap: anywhere;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
 }
 
 .verify-card .verification-photo {
@@ -240,6 +247,10 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
 
   .verify-reference span {
     font-size: 13px;
+  }
+
+  .verify-reference strong {
+    font-size: 15px;
   }
 
   .verify-field strong {
