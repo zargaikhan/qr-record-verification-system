@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 const API_BASE = 'https://qr-record-verification-system.onrender.com';
+const photoSrc = (url: string | null) => url ? API_BASE + new URL(url).pathname : '';
 type RecordItem = {
   id: number;
   name: string;
@@ -134,7 +135,7 @@ function VerifyPage() {
             {record.photoUrl && (
               <div className="verification-photo">
                 <img
-                  src={record.photoUrl}
+                  src={photoSrc(record.photoUrl)}
                   alt={`${record.name} ${record.surname}`}
                 />
               </div>
@@ -587,7 +588,7 @@ function AdminPage() {
                             </td>
                             <td>
                               {r.photoUrl ? (
-                                <img className="admin-photo-thumb" src={r.photoUrl} alt="Applicant" />
+                                <img className="admin-photo-thumb" src={photoSrc(r.photoUrl)} alt="Applicant" />
                               ) : (
                                 <span className="muted tiny">No photo</span>
                               )}
@@ -687,5 +688,6 @@ export default function App() {
     </Routes>
   );
 }
+
 
 

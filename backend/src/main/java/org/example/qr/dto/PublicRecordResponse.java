@@ -1,3 +1,4 @@
+
 package org.example.qr.dto;
 
 import org.example.qr.model.IdentityRecord;
@@ -21,19 +22,11 @@ public record PublicRecordResponse(
     RecordStatus status
 ) {
     public static PublicRecordResponse from(IdentityRecord r, String baseUrl) {
-        String passport = r.getDocumentNumber();
-
-        String maskedPassport = passport == null || passport.length() <= 2
-            ? "**"
-            : passport.substring(0, 1)
-                + "*".repeat(passport.length() - 2)
-                + passport.substring(passport.length() - 1);
-
         return new PublicRecordResponse(
             r.getName(),
             r.getSurname(),
             r.getDateOfIssue(),
-            maskedPassport,
+            r.getDocumentNumber(),
             r.getPassportCountry(),
             r.getVisaCategory(),
             r.getVisaSubCategory(),
