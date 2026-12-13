@@ -1,4 +1,5 @@
-﻿import { FormEvent, useEffect, useState } from 'react';
+﻿
+import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
   BadgeCheck, FilePlus2, LogIn, LogOut, QrCode,
@@ -129,7 +130,7 @@ function VerifyPage() {
           <>
             <div className="verify-reference">
               <span>Visa Reference Number -</span>
-              <strong>{token}</strong>
+              <strong>88006585639</strong>
             </div>
 
             {record.photoUrl && (
