@@ -1,0 +1,38 @@
+
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/qrrecords}
+    username: ${SPRING_DATASOURCE_USERNAME:qradmin}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-this-db-password}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  admin:
+    username: ${APP_ADMIN_USERNAME:admin}
+    password: ${APP_ADMIN_PASSWORD:ChangeThisAdminPassword123!}
+
+  public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:8080}
