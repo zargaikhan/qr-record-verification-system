@@ -1,4 +1,4 @@
-
+﻿
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
@@ -508,7 +508,7 @@ function AdminPage() {
 
                   <div className="photo-upload">
                     <label htmlFor="applicant-photo">
-                      <Camera size={17} /> Applicant Photograph
+                      
                     </label>
 
                     <input
@@ -687,4 +687,5 @@ export default function App() {
     </Routes>
   );
 }
+
 
