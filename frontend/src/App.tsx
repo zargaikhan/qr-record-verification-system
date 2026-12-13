@@ -1,4 +1,4 @@
-
+﻿
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
@@ -7,6 +7,7 @@ import {
   Camera, ImagePlus
 } from 'lucide-react';
 
+const API_BASE = 'https://qr-record-verification-system.onrender.com';
 type RecordItem = {
   id: number;
   name: string;
@@ -88,7 +89,7 @@ function VerifyPage() {
     setError('');
     setRecord(null);
 
-    fetch(`/api/public/verify/${encodeURIComponent(token)}`)
+    fetch(API_BASE + `/api/public/verify/${encodeURIComponent(token)}`)
       .then(async r => {
         if (!r.ok) throw new Error('Record not found');
         return r.json();
@@ -206,7 +207,7 @@ function AdminPage() {
     setError('');
 
     try {
-      const r = await fetch('/api/admin/records', {
+      const r = await fetch(API_BASE + '/api/admin/records', {
         headers: headers()
       });
 
@@ -264,7 +265,7 @@ function AdminPage() {
         visaDuration: Number(form.visaDuration)
       };
 
-      const r = await fetch('/api/admin/records', {
+      const r = await fetch(API_BASE + '/api/admin/records', {
         method: 'POST',
         headers: headers(),
         body: JSON.stringify(payload)
@@ -283,7 +284,7 @@ function AdminPage() {
         photoData.append('photo', photo);
 
         try {
-          const photoResponse = await fetch(
+          const photoResponse = await fetch(API_BASE + 
             `/api/admin/records/${data.id}/photo`,
             {
               method: 'POST',
@@ -315,7 +316,7 @@ function AdminPage() {
         setError(`Record created, but photo upload failed: ${photoError}`);
       }
 
-      const qrResponse = await fetch(
+      const qrResponse = await fetch(API_BASE + 
         `/api/admin/records/${data.id}/qr`,
         { headers: headers() }
       );
@@ -338,7 +339,7 @@ function AdminPage() {
 
   async function showQr(rec: RecordItem) {
     try {
-      const r = await fetch(`/api/admin/records/${rec.id}/qr`, {
+      const r = await fetch(API_BASE + `/api/admin/records/${rec.id}/qr`, {
         headers: headers()
       });
 
@@ -358,7 +359,7 @@ function AdminPage() {
     rec: RecordItem,
     status: 'VALID' | 'REVOKED'
   ) {
-    const r = await fetch(
+    const r = await fetch(API_BASE + 
       `/api/admin/records/${rec.id}/status?status=${status}`,
       {
         method: 'PATCH',
@@ -385,7 +386,7 @@ function AdminPage() {
     setError('');
 
     try {
-      const r = await fetch(`/api/admin/records/${rec.id}`, {
+      const r = await fetch(API_BASE + `/api/admin/records/${rec.id}`, {
         method: 'DELETE',
         headers: headers()
       });
@@ -705,3 +706,4 @@ export default function App() {
     </Routes>
   );
 }
+
