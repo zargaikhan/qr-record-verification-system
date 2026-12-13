@@ -1,5 +1,4 @@
-﻿
-import { FormEvent, useEffect, useState } from 'react';
+﻿import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
   BadgeCheck, FilePlus2, LogIn, LogOut, QrCode,
@@ -9,6 +8,7 @@ import {
 
 const API_BASE = 'https://qr-record-verification-system.onrender.com';
 const photoSrc = (url: string | null) => url ? API_BASE + new URL(url).pathname : '';
+
 type RecordItem = {
   id: number;
   name: string;
@@ -128,7 +128,7 @@ function VerifyPage() {
         ) : record && (
           <>
             <div className="verify-reference">
-              <span>Visa Reference Number</span>
+              <span>Visa Reference Number -</span>
               <strong>{token}</strong>
             </div>
 
@@ -155,10 +155,6 @@ function VerifyPage() {
                 Back to Login
               </Link>
             </div>
-
-            <p className="verify-disclaimer">
-              DEMO — NOT OFFICIAL. Independent demonstration software.
-            </p>
           </>
         )}
       </section>
@@ -266,8 +262,8 @@ function AdminPage() {
         photoData.append('photo', photo);
 
         try {
-          const photoResponse = await fetch(API_BASE + 
-            `/api/admin/records/${data.id}/photo`,
+          const photoResponse = await fetch(
+            API_BASE + `/api/admin/records/${data.id}/photo`,
             {
               method: 'POST',
               headers: {
@@ -298,8 +294,8 @@ function AdminPage() {
         setError(`Record created, but photo upload failed: ${photoError}`);
       }
 
-      const qrResponse = await fetch(API_BASE + 
-        `/api/admin/records/${data.id}/qr`,
+      const qrResponse = await fetch(
+        API_BASE + `/api/admin/records/${data.id}/qr`,
         { headers: headers() }
       );
 
@@ -341,8 +337,8 @@ function AdminPage() {
     rec: RecordItem,
     status: 'VALID' | 'REVOKED'
   ) {
-    const r = await fetch(API_BASE + 
-      `/api/admin/records/${rec.id}/status?status=${status}`,
+    const r = await fetch(
+      API_BASE + `/api/admin/records/${rec.id}/status?status=${status}`,
       {
         method: 'PATCH',
         headers: headers()
@@ -437,12 +433,21 @@ function AdminPage() {
             <form onSubmit={login} className="form">
               <label>
                 Username
-                <input value={username} onChange={e => setUsername(e.target.value)} required />
+                <input
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
+                  required
+                />
               </label>
 
               <label>
                 Password
-                <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
+                <input
+                  type="password"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                />
               </label>
 
               <button disabled={busy}>
@@ -460,56 +465,116 @@ function AdminPage() {
 
                 <form className="form" onSubmit={create}>
                   <label>Name
-                    <input value={form.name} onChange={e => updateField('name', e.target.value)} maxLength={100} required />
+                    <input
+                      value={form.name}
+                      onChange={e => updateField('name', e.target.value)}
+                      maxLength={100}
+                      required
+                    />
                   </label>
 
                   <label>Surname
-                    <input value={form.surname} onChange={e => updateField('surname', e.target.value)} maxLength={100} required />
+                    <input
+                      value={form.surname}
+                      onChange={e => updateField('surname', e.target.value)}
+                      maxLength={100}
+                      required
+                    />
                   </label>
 
                   <label>Date of Issue
-                    <input type="date" value={form.dateOfIssue} onChange={e => updateField('dateOfIssue', e.target.value)} required />
+                    <input
+                      type="date"
+                      value={form.dateOfIssue}
+                      onChange={e => updateField('dateOfIssue', e.target.value)}
+                      required
+                    />
                   </label>
 
                   <label>Passport No
-                    <input value={form.documentNumber} onChange={e => updateField('documentNumber', e.target.value)} maxLength={80} required />
+                    <input
+                      value={form.documentNumber}
+                      onChange={e => updateField('documentNumber', e.target.value)}
+                      maxLength={80}
+                      required
+                    />
                   </label>
 
                   <label>Passport Country
-                    <input value={form.passportCountry} onChange={e => updateField('passportCountry', e.target.value)} maxLength={80} required />
+                    <input
+                      value={form.passportCountry}
+                      onChange={e => updateField('passportCountry', e.target.value)}
+                      maxLength={80}
+                      required
+                    />
                   </label>
 
                   <label>Visa Category
-                    <input value={form.visaCategory} onChange={e => updateField('visaCategory', e.target.value)} maxLength={100} required />
+                    <input
+                      value={form.visaCategory}
+                      onChange={e => updateField('visaCategory', e.target.value)}
+                      maxLength={100}
+                      required
+                    />
                   </label>
 
                   <label>Visa Sub Category
-                    <input value={form.visaSubCategory} onChange={e => updateField('visaSubCategory', e.target.value)} maxLength={100} required />
+                    <input
+                      value={form.visaSubCategory}
+                      onChange={e => updateField('visaSubCategory', e.target.value)}
+                      maxLength={100}
+                      required
+                    />
                   </label>
 
                   <label>Application Type
-                    <input value={form.applicationType} onChange={e => updateField('applicationType', e.target.value)} maxLength={100} required />
+                    <input
+                      value={form.applicationType}
+                      onChange={e => updateField('applicationType', e.target.value)}
+                      maxLength={100}
+                      required
+                    />
                   </label>
 
                   <label>Staying Facility
-                    <input value={form.stayingFacility} onChange={e => updateField('stayingFacility', e.target.value)} maxLength={100} required />
+                    <input
+                      value={form.stayingFacility}
+                      onChange={e => updateField('stayingFacility', e.target.value)}
+                      maxLength={100}
+                      required
+                    />
                   </label>
 
                   <label>Visa Start Date
-                    <input type="date" value={form.visaStartDate} onChange={e => updateField('visaStartDate', e.target.value)} required />
+                    <input
+                      type="date"
+                      value={form.visaStartDate}
+                      onChange={e => updateField('visaStartDate', e.target.value)}
+                      required
+                    />
                   </label>
 
                   <label>Visa End Date
-                    <input type="date" value={form.visaEndDate} onChange={e => updateField('visaEndDate', e.target.value)} required />
+                    <input
+                      type="date"
+                      value={form.visaEndDate}
+                      onChange={e => updateField('visaEndDate', e.target.value)}
+                      required
+                    />
                   </label>
 
                   <label>Visa Duration (days)
-                    <input type="number" min="1" value={form.visaDuration} onChange={e => updateField('visaDuration', e.target.value)} required />
+                    <input
+                      type="number"
+                      min="1"
+                      value={form.visaDuration}
+                      onChange={e => updateField('visaDuration', e.target.value)}
+                      required
+                    />
                   </label>
 
                   <div className="photo-upload">
                     <label htmlFor="applicant-photo">
-                      
                     </label>
 
                     <input
@@ -554,7 +619,11 @@ function AdminPage() {
               <section className="panel">
                 <div className="section-head">
                   <h2>Registered records</h2>
-                  <button className="outline small-btn" onClick={load} disabled={busy}>
+                  <button
+                    className="outline small-btn"
+                    onClick={load}
+                    disabled={busy}
+                  >
                     <RefreshCw size={15} /> Refresh
                   </button>
                 </div>
@@ -588,7 +657,11 @@ function AdminPage() {
                             </td>
                             <td>
                               {r.photoUrl ? (
-                                <img className="admin-photo-thumb" src={photoSrc(r.photoUrl)} alt="Applicant" />
+                                <img
+                                  className="admin-photo-thumb"
+                                  src={photoSrc(r.photoUrl)}
+                                  alt="Applicant"
+                                />
                               ) : (
                                 <span className="muted tiny">No photo</span>
                               )}
@@ -647,7 +720,11 @@ function AdminPage() {
                 )}
 
                 {qr.url.startsWith('blob:') && (
-                  <a className="button-link" href={qr.url} download={`record-${qr.id}-qr.png`}>
+                  <a
+                    className="button-link"
+                    href={qr.url}
+                    download={`record-${qr.id}-qr.png`}
+                  >
                     <Download size={16} /> Download QR PNG
                   </a>
                 )}
@@ -688,6 +765,3 @@ export default function App() {
     </Routes>
   );
 }
-
-
-
