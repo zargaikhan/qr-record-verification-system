@@ -124,14 +124,15 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
 .verify-reference {
   text-align: center;
   margin: 5px 0 22px;
-  font-weight: 400;
+  font-weight: 700 !important;
+  color: #1769aa;
 }
 
 .verify-reference span {
   display: block;
   color: #1769aa;
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 700 !important;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   margin-bottom: 7px;
@@ -139,9 +140,9 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
 
 .verify-reference strong {
   display: block;
-  color: #24394d;
+  color: #1769aa;
   font-size: 19px;
-  font-weight: 400;
+  font-weight: 700 !important;
   overflow-wrap: anywhere;
 }
 
@@ -175,14 +176,14 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   color: #68798a;
   font-size: 12px;
   margin-bottom: 5px;
-  font-weight: 400;
+  font-weight: 700 !important;
 }
 
 .verify-field strong {
   display: block;
   color: #263b50;
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 400 !important;
   overflow-wrap: anywhere;
 }
 
@@ -199,7 +200,7 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   border-radius: 3px;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 400 !important;
 }
 
 .verify-back-button:hover {
@@ -210,7 +211,7 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   text-align: center;
   color: #a52b2b;
   font-size: 10px;
-  font-weight: 400;
+  font-weight: 400 !important;
   margin: 22px 0 0;
   letter-spacing: 0.3px;
 }
@@ -240,8 +241,21 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   }
 }
 
-/* Ensure all QR verification content is normal weight */
+/* Keep verification text normal except reference and field labels */
 .verify-card,
 .verify-card * {
   font-weight: 400 !important;
+}
+
+.verify-card .verify-reference,
+.verify-card .verify-reference span,
+.verify-card .verify-reference strong,
+.verify-card .verify-field span {
+  font-weight: 700 !important;
+}
+
+.verify-card .verify-reference,
+.verify-card .verify-reference span,
+.verify-card .verify-reference strong {
+  color: #1769aa !important;
 }
