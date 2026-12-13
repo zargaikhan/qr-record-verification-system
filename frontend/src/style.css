@@ -122,27 +122,33 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
 }
 
 .verify-reference {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
   text-align: center;
   margin: 5px 0 22px;
-  font-weight: 700 !important;
   color: #1769aa;
+  font-weight: 700 !important;
 }
 
 .verify-reference span {
-  display: block;
+  display: inline;
   color: #1769aa;
   font-size: 15px;
   font-weight: 700 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  margin-bottom: 7px;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
 }
 
 .verify-reference strong {
-  display: block;
+  display: inline;
   color: #1769aa;
   font-size: 19px;
   font-weight: 700 !important;
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
