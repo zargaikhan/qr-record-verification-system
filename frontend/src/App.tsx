@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+﻿import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
   BadgeCheck, FilePlus2, LogIn, LogOut, QrCode,
@@ -84,20 +84,93 @@ function VerifyPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    let activeController: AbortController | null = null;
 
     setLoading(true);
     setError('');
     setRecord(null);
 
-    fetch(API_BASE + `/api/public/verify/${encodeURIComponent(token)}`)
-      .then(async r => {
-        if (!r.ok) throw new Error('Record not found');
-        return r.json();
-      })
-      .then(setRecord)
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false));
+    async function checkRecord() {
+      let lastError = 'Unable to connect to the server.';
+
+      try {
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          if (cancelled) return;
+
+          const controller = new AbortController();
+          activeController = controller;
+
+          const timeoutId = window.setTimeout(
+            () => controller.abort(),
+            90000
+          );
+
+          try {
+            const response = await fetch(
+             API_BASE + `/api/public/verify/${encodeURIComponent(token ?? '')}`,
+              {
+                signal: controller.signal,
+                cache: 'no-store'
+              }
+            );
+
+            const data = await response.json().catch(() => null);
+
+            if (!response.ok) {
+              const message =
+                data?.error || data?.message || 'Record not found';
+
+              if (response.status < 500) {
+                if (!cancelled) setError(message);
+                return;
+              }
+
+              throw new Error(message);
+            }
+
+            if (!cancelled) setRecord(data);
+            return;
+
+          } catch (e) {
+            if (cancelled) return;
+
+            lastError =
+              e instanceof Error && e.name === 'AbortError'
+                ? 'Server response timed out.'
+                : e instanceof Error
+                  ? e.message
+                  : 'Unable to connect to the server.';
+
+          } finally {
+            window.clearTimeout(timeoutId);
+          }
+
+          if (attempt < 3 && !cancelled) {
+            await new Promise(resolve => setTimeout(resolve, 3000));
+          }
+        }
+
+        if (!cancelled) {
+          setError(lastError);
+        }
+
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    checkRecord();
+
+    return () => {
+      cancelled = true;
+      activeController?.abort();
+    };
   }, [token]);
 
   const fields = record ? [
@@ -771,3 +844,4 @@ export default function App() {
     </Routes>
   );
 }
+
