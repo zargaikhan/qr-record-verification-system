@@ -1,4 +1,3 @@
-﻿```tsx
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
@@ -772,4 +771,3 @@ export default function App() {
     </Routes>
   );
 }
-```
