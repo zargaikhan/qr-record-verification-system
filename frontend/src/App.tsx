@@ -128,6 +128,12 @@ function VerifyPage() {
           </div>
         ) : record && (
           <>
+            <div className="verify-logo">
+              <img src="/website-logo.png" alt="Demo website logo" />
+            </div>
+
+            <p className="demo-notice">DEMO — NOT OFFICIAL</p>
+
             <div className="verify-reference">
               <span>Visa Reference Number -</span>
               <strong>88006585639</strong>
@@ -766,3 +772,4 @@ export default function App() {
     </Routes>
   );
 }
+

@@ -276,3 +276,28 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
 .verify-card .verify-reference strong {
   color: #1769aa !important;
 }
+
+/* New logo above the demo reference number */
+.verify-logo {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 0 0 12px;
+}
+
+.verify-logo img {
+  display: block;
+  width: 190px;
+  max-width: 75%;
+  height: auto;
+  object-fit: contain;
+}
+
+.demo-notice {
+  margin: 0 0 14px;
+  color: #a52828;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: .5px;
+}
