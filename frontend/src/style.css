@@ -277,7 +277,7 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   color: #1769aa !important;
 }
 
-/* New logo above the demo reference number */
+/* New logo above the reference number */
 .verify-logo {
   display: flex;
   justify-content: flex-start;
@@ -300,4 +300,9 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:28px 18px}
   font-weight: 700;
   text-align: center;
   letter-spacing: .5px;
+}
+
+/* Remove blue vertical line from verification card */
+.verify-accent {
+  display: none !important;
 }
