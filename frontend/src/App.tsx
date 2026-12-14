@@ -1,4 +1,4 @@
-﻿
+﻿```tsx
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
 import {
@@ -132,8 +132,6 @@ function VerifyPage() {
               <img src="/website-logo.png" alt="Demo website logo" />
             </div>
 
-            
-
             <div className="verify-reference">
               <span>Visa Reference Number -</span>
               <strong>88006585639</strong>
@@ -158,9 +156,12 @@ function VerifyPage() {
             </div>
 
             <div className="verify-actions">
-              <Link to="/admin" className="verify-back-button">
+              <a
+                href="https://visa.nadra.gov.pk/e-visa/"
+                className="verify-back-button"
+              >
                 Back to Login
-              </Link>
+              </a>
             </div>
           </>
         )}
@@ -581,8 +582,7 @@ function AdminPage() {
                   </label>
 
                   <div className="photo-upload">
-                    <label htmlFor="applicant-photo">
-                    </label>
+                    <label htmlFor="applicant-photo"></label>
 
                     <input
                       id="applicant-photo"
@@ -772,4 +772,4 @@ export default function App() {
     </Routes>
   );
 }
-
+```
